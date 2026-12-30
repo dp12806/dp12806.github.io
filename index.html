@@ -104,7 +104,7 @@ dialog::backdrop{background:#21183eaa}#board{display:grid;grid-template-columns:
 @media(max-width:970px){nav{gap:9px}nav a[href="#contact"],nav a[href="#skills"]{display:none}header .btn{padding:9px 12px;font-size:14px;margin-right:6px}}
 @media(max-width:760px){header .scene{width:min(90%,390px);margin:25px auto 10px}.bio{display:block}.stats{font-size:13px;margin-top:22px}nav a[href="#experience"],nav a[href="#about"]{display:none}nav button{padding:6px 8px}nav{font-size:12px;gap:5px}#bot.dock{width:64px;right:5px;bottom:12px}#bot.dock #hint{display:none}.recruit .scene{display:none}.recruit header>div:first-child{width:100%}.recruit h1{font-size:9vw}.lab{padding:12px;margin:16px -10px}.nodes span{padding:5px;font-size:12px}header .btn{font-size:13px;padding:9px 10px}#theme{font-size:16px}footer{padding-bottom:64px}}
 @media(max-width:365px){nav a[href="#work"]{display:none}}
-</style>
+.paused .meter u,.paused .pipe i{animation:none!important}.night nav a:first-child:not(.btn){color:#26193e}.night .lab b{color:#5628b9}</style>
 <nav><a href="#">DP<b>.</b></a><a href="#about">About</a><a href="#work">Projects</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#contact">Contact ↗</a><button id="recruit">Recruiter view</button><button id="theme" aria-label="Switch to night">☾</button><button id="motion" aria-label="Pause motion">Ⅱ</button></nav>
 <header><div><small>● Open to work · Ahmedabad, India</small>
 <h1>Drashti<br><em>Padhiyar</em></h1>
@@ -357,4 +357,5 @@ $('#again').onclick=reset
 $('#launch').onclick=()=>{game.showModal();reset()}
 $('#close').onclick=()=>game.close()
 </script></html>
+
 
