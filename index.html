@@ -9,7 +9,7 @@
 <meta property="og:url" content="https://dp12806.github.io/">
 <meta property="og:image" content="https://dp12806.github.io/preview.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Drashti Padhiyar, AI and data engineer, with a waving robot">
+<meta property="og:image:alt" content="Drashti Padhiyar, AI and data engineer">
 <meta name="twitter:card" content="summary_large_image">
 <title>Drashti Padhiyar — AI, Machine Learning & Data Engineering</title>
 <style>
@@ -104,49 +104,224 @@ dialog::backdrop{background:#21183eaa}#board{display:grid;grid-template-columns:
 @media(max-width:970px){nav{gap:9px}nav a[href="#contact"],nav a[href="#skills"]{display:none}header .btn{padding:9px 12px;font-size:14px;margin-right:6px}}
 @media(max-width:760px){header .scene{width:min(90%,390px);margin:25px auto 10px}.bio{display:block}.stats{font-size:13px;margin-top:22px}nav a[href="#experience"],nav a[href="#about"]{display:none}nav button{padding:6px 8px}nav{font-size:12px;gap:5px}#bot.dock{width:64px;right:5px;bottom:12px}#bot.dock #hint{display:none}.recruit .scene{display:none}.recruit header>div:first-child{width:100%}.recruit h1{font-size:9vw}.lab{padding:12px;margin:16px -10px}.nodes span{padding:5px;font-size:12px}header .btn{font-size:13px;padding:9px 10px}#theme{font-size:16px}footer{padding-bottom:64px}}
 @media(max-width:365px){nav a[href="#work"]{display:none}}
-.paused .meter u,.paused .pipe i{animation:none!important}.night nav a:first-child:not(.btn){color:#26193e}.night .lab b{color:#5628b9}</style>
-<nav><a href="#">DP<b>.</b></a><a href="#about">About</a><a href="#work">Projects</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#contact">Contact ↗</a><button id="recruit">Recruiter view</button><button id="theme" aria-label="Switch to night">☾</button><button id="motion" aria-label="Pause motion">Ⅱ</button></nav>
-<header><div><small>● Open to work · Ahmedabad, India</small>
+.paused .meter u,.paused .pipe i{animation:none!important}.night nav a:first-child:not(.btn){color:#26193e}.night .lab b{color:#5628b9}
+body,body.night{--paper:#fbf6ec;--ink:#372237;--accent:#a03938;--card:#fffdf8;--muted:#654f55;--line:#dccbc2;--blue:var(--accent);background:var(--paper);color:var(--ink);font-family:'Segoe UI',Arial,sans-serif}
+body.night{--paper:#251b28;--ink:#fff3e3;--accent:#ffaf96;--card:#372839;--muted:#dec8d2;--line:#625063}
+nav{height:78px;border-bottom:1px solid var(--line)}
+body nav a:first-child,body.night nav a:first-child:not(.btn){font:bold 25px Georgia;letter-spacing:-1px;color:var(--accent);background:none;box-shadow:none;border:none;transform:none;padding:0}
+body nav button,body #motion,body .btn,body .filter button,body #play button{color:var(--ink);background:transparent;box-shadow:none;border:1px solid var(--line);border-radius:50px}
+body nav button:hover,body #motion:hover,body .btn:hover,body .filter button:hover,body .filter [aria-pressed=true],body #play button:hover,body header .btn:first-of-type{background:var(--ink);color:var(--paper);border-color:var(--ink);box-shadow:none}
+body header .hire{border-color:transparent;color:var(--accent)}
+body:not(.recruit) header{flex-direction:row-reverse;gap:8%;padding:72px 2% 76px}
+body:not(.recruit) header .scene{width:40%;margin:0;flex-shrink:0}
+body:not(.recruit) header>div:first-child{width:52%}
+body header small{padding:0;background:none;border:none;color:var(--accent);letter-spacing:1.4px}
+body:not(.recruit) h1{font:normal clamp(72px,8.8vw,120px)/.89 Georgia;letter-spacing:-.075em;margin:24px 0}
+body em{font-style:italic;color:var(--accent);text-shadow:none;-webkit-text-stroke:0}
+body h2,body h3{font-family:Georgia;font-weight:normal;letter-spacing:-.05em}
+body h3{font-size:32px}
+body header p{font-size:clamp(16px,1.45vw,20px);max-width:42ch;margin:23px 0 29px}
+body .scene:before,body.night .scene:before{inset:-4% 0 0;background:repeating-linear-gradient(90deg,#f4b29e 0 30px,#ffc5ad 30px 60px);border:none;border-radius:50% 50% 5% 5%;box-shadow:0 0 0 8px var(--paper),0 0 0 9px var(--line)}
+body .scene img{width:95%;margin:0 auto;filter:none;position:absolute;bottom:0;left:2%}
+body .scene:after{font-size:52px;color:#f8ce58;top:4%;left:4%}
+.tag{position:absolute;bottom:5%;right:-5%;background:#d8efbc;color:#334534;padding:10px 18px;font-weight:bold;border-radius:30px;transform:rotate(-7deg);z-index:2;box-shadow:0 4px 12px #35102418}
+body #bot:not(.dock){right:-9%;top:-5%;width:33%}
+body #hint{background:#f9da85;box-shadow:none;color:#321f35}
+body .band{display:none}
+section{border-top:1px solid var(--line);padding:52px 0}
+body :is(p,article p),body.night article p{color:var(--muted)}
+body :is(small,summary,article a,.stats strong),body.night section>small,body.night .stats strong{color:var(--accent)}
+body .filter{margin:12px 0 28px;gap:8px}
+body .filter button{font-size:13px}
+.studio{display:grid;grid-template-columns:32% minmax(0,1fr);gap:4%;align-items:start}
+.studio .grid{display:block;margin:0;min-width:0}
+#index button{display:flex;width:100%;background:none;border:0;border-bottom:1px solid var(--line);text-align:left;align-items:center;padding:18px 8px;gap:12px;font:normal 21px Georgia}
+#index button[hidden],body:not(.recruit) article:not(.current){display:none}
+#index button span{font:13px monospace;color:var(--accent)}
+#index button[aria-pressed=true],#index button:hover{color:var(--accent);background:var(--card)}
+#index button[aria-pressed=true]:after{content:'↗';margin-left:auto}
+body article:nth-child(n),body.night article:nth-child(n),body #skills dl div,body footer{background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:none;border-radius:17px}
+body article:hover{transform:none}
+body .lab,body details[open]{background:var(--paper);color:var(--ink);border:1px solid var(--line)}
+body .lab b,body.night .lab b,body article b,body.night footer a{color:var(--accent)}
+body .meter u{background:var(--accent)}
+body .steps span,body .nodes span,body dialog p{color:#372237}
+body #experience{margin:0;padding:50px 0;border-left:0}
+body #experience :is(h2,h3):before{display:none}
+body footer{padding:5%}
+.recruit .studio{display:block}.recruit #index,.recruit .tag{display:none}.recruit article{margin-bottom:16px}
+@media(max-width:850px){body:not(.recruit) header{display:flex;flex-direction:column;gap:44px;padding:44px 0}body:not(.recruit) header>div:first-child{width:100%}body:not(.recruit) header .scene{width:min(80%,355px)}body:not(.recruit) h1{font-size:clamp(62px,17vw,88px)}body header small{letter-spacing:.5px}body nav a:first-child{font-size:18px}nav{height:64px}.studio{display:block}#index{display:flex;overflow:auto;margin-bottom:16px;gap:8px}#index button{font-size:16px;white-space:nowrap;border:1px solid var(--line);padding:10px;border-radius:6px}body header .btn{padding:9px 8px;margin-right:3px}body #bot:not(.dock){right:-12%}body .tag{font-size:12px}body .scene:after{font-size:35px}body footer{padding-bottom:75px}}
+@media(max-width:430px){nav a[href="#about"]{display:none}body nav a:first-child{font-size:16px}}
+
+.lab .finding{display:flex;align-items:center;gap:19px;padding:16px 0;margin:8px 0;border-block:1px solid var(--line)}
+.finding strong{font:normal 30px/1.05 Georgia;color:var(--accent);flex-shrink:0;max-width:48%;overflow-wrap:anywhere}
+.lab table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+.lab td,.lab th{text-align:right;padding:9px 4px;border-bottom:1px solid var(--line)}
+.lab :is(th,td):first-child{text-align:left}
+.scrollTable{overflow:auto}.lab label,.lab output{display:block;margin:14px 0}
+.lab input{accent-color:var(--accent)}.lab input[type=range]{width:100%;display:block;margin:12px auto}
+.lab blockquote{margin:18px 0;font:italic 20px Georgia;line-height:1.45}
+.lab :is(.graph button,#replay,.resetTasks){background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:25px;padding:10px 12px;font-size:14px}
+.lab .graph{display:flex;gap:4px;align-items:center;justify-content:space-between;background:linear-gradient(var(--accent),var(--accent)) center/100% 1px no-repeat}
+.lab .graph [aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.lab label.task{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding-bottom:10px}
+.task small{margin-left:auto}.task input:checked+span{text-decoration:line-through}
+#brief,.stack,.openDemo{display:none}
+body.recruit{background:#f6f5f0;--ink:#142e30;--muted:#465d60;--accent:#126457;--card:white;--paper:#f6f5f0;--line:#d1dbd8}
+.recruit header,.recruit #about,.recruit nav a[href="#about"],.recruit #work>small{display:none}
+.recruit #brief{display:grid;grid-template-columns:1.45fr 1fr;gap:18px;margin:32px 0 0}
+.profile,.outcomes{border-radius:24px;padding:34px;position:relative;overflow:hidden}
+.profile{background:radial-gradient(ellipse at 90% 0,#295a56,transparent 65%),#112f32;color:white}
+.profile:after{content:'✳';font-size:215px;position:absolute;right:-30px;top:-100px;color:#d4f5b51a;pointer-events:none}
+.profile img{width:87px;height:87px;border-radius:50%;background:#e5f7ca;padding:4px;object-fit:contain}
+.profile .identity{display:flex;align-items:center;gap:18px}
+body.recruit #brief .profile small{color:#c3ef98}
+body.recruit #brief h1{font:500 clamp(30px,3.2vw,48px)/1.07 Georgia;letter-spacing:-.045em;margin:7px 0}
+body.recruit #brief p{color:#d5e6e2;font-size:17px;max-width:54ch;margin:24px 0}
+.profile a{display:inline-block;color:white;margin:5px 14px 0 0;font-size:14px}
+.profile a:first-child{background:#cef4a8;color:#112f32;border-radius:10px;padding:12px 16px}
+.outcomes{background:#e2efdb;display:flex;flex-direction:column;justify-content:space-between}
+.outcomes div{display:grid;grid-template-columns:32% 1fr;align-items:center;padding:14px 0;border-bottom:1px solid #bed5be;font-size:14px}
+.outcomes div:last-child{border:0;padding-bottom:0}
+.outcomes strong{font:normal 38px Georgia;color:#125845;letter-spacing:-.06em}
+.recruit #work{border:none;padding-top:24px}
+.recruit #work h2{font-size:38px}
+.recruit #work .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+body.recruit article:nth-child(n){margin:0;position:relative;padding:26px;border-radius:18px;box-shadow:0 5px 15px #133f3210}
+.recruit article:first-child{background:linear-gradient(115deg,#fff 65%,#e1efde);border-left:5px solid #18695b}
+.recruit article h3{font-size:29px;margin:12px 0}
+.recruit article p{max-width:78ch;font-size:15px}
+.recruit .stack{display:flex;gap:6px;flex-wrap:wrap}
+.stack span{background:#edf4f0;color:#28584c;font:12px/1.6 Consolas,monospace;padding:4px 10px;border-radius:6px}
+.recruit article details{margin:10px 0}
+.recruit .openDemo{display:inline-block;margin-right:18px;border:0;padding:0;color:var(--accent);font-size:14px;background:transparent;text-decoration:underline;text-underline-offset:4px}
+.recruit article>a{font-size:14px}
+.recruit #skills dl div{border-left:4px solid #407866}
+.recruit #work .filter button[aria-pressed=true]{background:#153e3c}
+@media(max-width:850px){.recruit #brief,.recruit #work .grid{grid-template-columns:1fr}.profile,.outcomes{padding:22px}.profile img{width:65px;height:65px}.outcomes strong{font-size:30px}.profile .identity{gap:12px}.lab .graph{display:grid;grid-template-columns:1fr 1fr;background:none}.lab .finding{display:block}.finding strong{display:block;max-width:100%;margin-bottom:8px}.lab table{font-size:12px}.lab .meter{font-size:13px}.recruit nav a[href="#experience"]{display:none}}
+
+body:not(.recruit){--ink:#261939;--accent:#643bad;--paper:#fffaf0;--card:#fff;--muted:#504460;--line:#dfd6df;background:radial-gradient(#e9dede 1px,transparent 1.3px) 0 0/24px 24px,var(--paper);font-family:'Trebuchet MS',Arial,sans-serif}
+body.night{--ink:#fff9ef;--paper:#221933;--card:#312641;--muted:#e0d6eb;--line:#53435d;--accent:#d4b6ff;background:radial-gradient(#3d2d53 1px,transparent 1.4px) 0 0/25px 25px,var(--paper)}
+body:not(.recruit) :is(h1,h2,h3){font-family:'Arial Black',Arial,sans-serif;font-weight:900;letter-spacing:-.055em}
+body nav a:first-child,body.night nav a:first-child:not(.btn){display:flex;align-items:center;gap:7px;color:var(--ink);font:900 22px Arial;letter-spacing:-1px}
+nav img{width:38px;transition:rotate .6s}nav a:hover img{rotate:90deg}
+body:not(.recruit) header{flex-direction:row;gap:3%;padding:56px 0 66px}
+body:not(.recruit) header>div:first-child{width:53%}
+body:not(.recruit) header .scene{width:44%;isolation:isolate}
+body:not(.recruit) header h1{font-size:clamp(72px,8.3vw,110px);line-height:1;letter-spacing:-.079em}
+body:not(.recruit) em{font-style:normal;color:#bca0ff;-webkit-text-stroke:2px #261939;text-shadow:4px 5px #261939}
+body:not(.recruit) .scene:before,body.night .scene:before{inset:4%;border-radius:47% 53% 61% 39% / 56% 48% 52% 44%;background:#cdb9ff;box-shadow:9px 12px #ffda61;transform:rotate(-10deg)}
+body .scene:after{display:none}
+body:not(.recruit) .scene>img{width:88%;left:6%;bottom:5%;filter:drop-shadow(0 4px 0 #291b40)}
+.sprigs{position:absolute;inset:0;pointer-events:none}
+.sprigs g:last-child{animation:pulse 2.3s ease-in-out infinite alternate}
+@keyframes pulse{to{translate:0 -9px}}
+body .tag{background:#a5f0cd;border:2px solid #241938;bottom:2%;right:5%;color:#241938;box-shadow:3px 3px #241938}
+#bloom{position:absolute;left:0;bottom:10%;width:21%;background:none;border:0;padding:0;z-index:2;animation:rock 4s ease-in-out infinite alternate}
+body .scene #bloom img{position:static;width:100%;filter:none;transition:rotate .6s}
+#bloom:hover img{rotate:95deg}
+@keyframes rock{from{rotate:-13deg}to{rotate:14deg}}
+.wings{position:absolute;left:7%;top:24%;display:flex;animation:flight 12s infinite ease-in-out;pointer-events:none}
+.wings i{width:21px;height:32px;background:#ff91b3;border:2px solid #241938;border-radius:75% 90% 10% 80%;animation:flap .45s infinite alternate;transform-origin:right}
+.wings i+i{scale:-1 1}
+@keyframes flap{to{transform:scaleX(.34)}}
+@keyframes flight{0%,100%{transform:rotate(-20deg)}40%{translate:100px -100px;rotate:21deg}70%{translate:38px -40px}}
+body:not(.recruit) :is(.btn,#play button,#motion,nav button,.filter button){background:var(--card);color:var(--ink);border:2px solid var(--ink);box-shadow:3px 3px var(--ink)}
+body:not(.recruit) header .btn:first-of-type,body:not(.recruit) #play button{background:#ff9abd;color:#241938}
+body:not(.recruit) header .hire,body:not(.recruit) .filter [aria-pressed=true]{background:#91eccd;color:#241938}
+body:not(.recruit) .btn:hover,body:not(.recruit) nav button:hover,body:not(.recruit) .filter button:hover{background:#ffdf65;color:#241938}
+body:not(.recruit) .band{display:block;background:#2c2041;color:#fff9ed;transform:rotate(-1deg);padding:11px 0}
+body:not(.recruit) section{border:0;padding:48px 0}
+body:not(.recruit) #contents{display:grid;grid-template-columns:31% 1fr;gap:5%;padding:42px 5%;background:#e3ecfa;color:#201832;border-radius:36px;margin:76px 0 8px;overflow:hidden}
+#contents h2{font-size:clamp(34px,4.4vw,64px);margin:0 0 30px}
+.chapters{display:grid;grid-template-rows:repeat(4,1fr);grid-auto-flow:column;gap:14px 22px}
+.chapters a{display:flex;align-items:center;gap:12px;font-size:clamp(14px,1.3vw,18px);transition:translate .25s}
+.chapters a:hover{translate:6px;color:#643bad}
+.chapters span{font:bold 13px monospace;border-radius:50%;background:#fff;padding:8px}
+.chapters a:nth-child(3n) span{background:#ffcbdf}.chapters a:nth-child(3n+1) span{background:#ffe38d}
+.garden{position:relative;display:flex;align-items:flex-end;justify-content:space-around;isolation:isolate;min-height:235px}
+.sun{position:absolute;background:#ffda5f;border-radius:50%;width:88%;aspect-ratio:1;bottom:-30%;z-index:-1}
+.garden i{height:var(--height);background:#368265;width:7px;position:relative;border-radius:12px;transform-origin:bottom;animation:growUp 1s ease-out}
+.garden i:before,.garden i:after{content:'';position:absolute;background:#58b98c;width:35px;height:25px;border-radius:100% 0;bottom:28%;left:5px}
+.garden i:after{left:-32px;scale:-1 1;bottom:45%}
+.garden img{width:62px;position:absolute;left:-27px;top:-25px;animation:rock 2s infinite alternate ease-in-out;animation-delay:var(--delay)}
+.garden i:nth-child(odd) img{filter:hue-rotate(-70deg)}
+@keyframes growUp{from{transform:scaleY(.2)}}
+body:not(.recruit) .duo,.showcase,.qualities{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+body:not(.recruit) .duo{grid-template-columns:1fr 1fr}
+body:not(.recruit) .duo section,.showcase a,.qualities div{border:2px solid #241938;box-shadow:4px 5px #241938;border-radius:24px;background:#ddcdff;color:#241938;padding:28px}
+body:not(.recruit) .duo #education,.showcase a:nth-child(2){background:#ffe99c}
+body:not(.recruit) .duo :is(p,small),body:not(.recruit) .showcase small{color:#332348}
+.duo h2{font-size:36px}.duo .row{display:grid;gap:10px}
+.qualities div,.showcase a:nth-child(3){background:#b2efdc}.qualities div:nth-child(2){background:#ffcee0}.qualities div:nth-child(3){background:#e0ebff}
+.qualities h3,.showcase h3{font-size:24px;margin:12px 0}
+.showcase a{transition:translate .3s;font-weight:400}.showcase a:hover{translate:0 -7px}
+body:not(.recruit) article:nth-child(n){border:2px solid var(--ink);box-shadow:5px 5px var(--ink);border-radius:24px}
+body:not(.recruit) #index button{font:bold 18px 'Trebuchet MS',Arial;padding:16px 9px}
+body:not(.recruit) #index button[aria-pressed=true]{background:#cdb9ff;color:#241938;border-radius:12px}
+body:not(.recruit) #index button[aria-pressed=true] span{color:#241938}
+body:not(.recruit) #index button[hidden]{display:none}
+body:not(.recruit) #contact{background:#ffe28c;color:#241938;border:2px solid #241938;box-shadow:6px 6px #241938}
+body:not(.recruit) #contact :is(a,small){color:#241938}
+.recruit :is(#contents,#professional,#vision,.qualities,nav a[href="#contents"]){display:none}
+.recruit #education{padding:30px 0}
+body.paused .garden i{animation:none}
+@media(max-width:900px){body:not(.recruit) #contents{grid-template-columns:1fr;padding:30px 6%}.garden{display:none}.showcase,.qualities{grid-template-columns:1fr}body:not(.recruit) .duo{grid-template-columns:1fr}nav a[href="#skills"]{display:none}}
+@media(max-width:850px){body:not(.recruit) header{flex-direction:column;gap:28px;padding:40px 0}body:not(.recruit) header>div:first-child{width:100%}body:not(.recruit) header .scene{width:min(90%,380px)}body:not(.recruit) header h1{font-size:min(16vw,92px)}body:not(.recruit) #index button{font-size:15px}body nav a:first-child{font-size:16px}nav img{width:26px}body:not(.recruit) section{padding:30px 0}body:not(.recruit) #contents{margin-top:45px}.chapters{gap:14px 8px}.chapters a{gap:5px;font-size:13px}.chapters span{padding:5px;font-size:11px}}
+@media(max-width:530px){nav a[href="#work"]{display:none}nav a[href="#contents"]{display:block}body nav a:first-child{font-size:0}body .tag{font-size:12px}.chapters{grid-template-rows:none;grid-template-columns:1fr;grid-auto-flow:row}.chapters a{font-size:16px;gap:12px}.chapters span{padding:7px}.wings i{width:15px;height:22px}}
+
+body:not(.recruit) header a.btn:first-of-type{background:#ff9abd;color:#241938}
+body:not(.recruit) header a.btn.hire{background:#a5f0cd;color:#241938}
+.wings{width:42px;height:34px}
+.wings i{position:absolute;left:0;width:50%;border-radius:70% 90% 8% 90%;transform-origin:100% 88%;animation:flap .42s infinite alternate}
+.wings i+i{left:0;scale:1;animation-name:otherWing;transform:scaleX(-1)}
+.wings:after{content:'';position:absolute;height:17px;width:5px;background:#251936;bottom:0;left:calc(50% - 2.5px);border-radius:8px}
+@keyframes otherWing{from{transform:scaleX(-1)}to{transform:scaleX(-.34)}}
+body:not(.recruit) .band div{font-family:'Trebuchet MS',Arial,sans-serif}
+@media(max-width:530px){.wings{width:30px;height:24px}body:not(.recruit) #contents{position:relative;padding-bottom:64px}.garden{display:flex;position:absolute;right:-40px;bottom:-18px;width:210px;min-height:0;height:180px;transform:scale(.63);transform-origin:center bottom;pointer-events:none}.garden .sun{bottom:-48%}.chapters{position:relative}}
+</style>
+<nav><a href="#"><img src="icon.svg" alt=""> Drashti</a><a href="#work">Projects</a><a href="#contents">Contents</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#contact">Contact ↗</a><button id="recruit">Recruiter view</button><button id="theme" aria-label="Switch to night">☾</button><button id="motion" aria-label="Pause motion">Ⅱ</button></nav><div id="brief">
+<div class="profile">
+<div class="identity"><img src="drashti.png" alt=""><div><small>Open to work · Ahmedabad</small><h1>Drashti Padhiyar</h1>AI &amp; Data Engineer</div></div>
+<p>At Cephei Infotech, I built sales pipelines and demand forecasts and helped develop an AI analytics assistant. I also built VisionSense, an offline sign recognition app.</p>
+<div><a href="Drashti-Padhiyar.pdf">View résumé ↗</a><a href="mailto:drashtipadhiyar2006@gmail.com">Email me ↗</a><a href="https://github.com/dp12806">GitHub ↗</a><a href="https://www.linkedin.com/in/drashti-padhiyar/">LinkedIn ↗</a></div>
+</div>
+<div class="outcomes"><small>Selected results &nbsp; / &nbsp; Work + research</small>
+<div><strong>35%</strong><span>Forecast error (WMAPE) across 200+ SKUs, compared with 49% for manual forecasts.</span></div>
+<div><strong>0/150</strong><span>Successful injections after adding an email permission check in my agent lab.</span></div>
+<div><strong>38 pts</strong><span>Gap between English and Gujarati human grades despite equal document retrieval.</span></div>
+</div></div>
+<header><div><small>AI &amp; Data Engineer · Ahmedabad, India</small>
 <h1>Drashti<br><em>Padhiyar</em></h1>
-<p>I’m an AI &amp; data engineer. I build data pipelines, forecast product demand, and test how well AI systems work across languages.</p>
-<a class="btn" href="#work">View projects ↓</a> <a class="btn alt" href="Drashti-Padhiyar.pdf">Résumé ↗</a> <a class="btn hire" href="mailto:drashtipadhiyar2006@gmail.com?subject=Engineering%20opportunity">Hire me ↗</a></div>
-<div class="scene"><img src="drashti.png" width="1254" height="1254" style="height:auto;aspect-ratio:1;object-fit:contain" alt="Illustrated Drashti waving behind her lavender laptop"><button id="bot" aria-label="Play with the robot">
-<svg viewBox="0 0 560 500" fill="#fffaf1" stroke="#26193e" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
-<defs><path id="spark" d="M0 -31 Q4 -5 25 0 Q4 4 0 31 Q-5 5 -25 0 Q-5 -5 0 -31Z"/></defs>
-<circle cx="282" cy="251" r="205" fill="#cab5ff"/>
-<path d="M83 299Q142 448 315 444Q428 433 481 304Q443 482 248 455Q126 433 83 299" stroke="none" fill="#a780fa"/>
-<g stroke-width="4"><ellipse cx="280" cy="253" rx="273" ry="83" transform="rotate(-24 280 253)" fill="none" stroke-dasharray="9 14"/>
-<g class="float"><path d="M41 188C-1 188 4 135 43 138C54 88 121 93 124 140C164 130 173 188 136 188Z"/>
-<path d="M416 374C383 374 382 328 418 327C432 267 502 278 506 322C554 307 567 374 529 374Z"/></g>
-<g fill="#ffcf42"><use href="#spark" x="450" y="75"/><use href="#spark" x="77" y="371"/></g>
-<circle cx="507" cy="218" r="13" fill="#ff799e"/><circle cx="143" cy="66" r="10" fill="#64e1bc"/>
-</g>
-<g class="fly"><g transform="rotate(-8 280 240)">
-<path fill="#ff874d" d="M245 352Q236 395 282 442Q322 403 316 352Z"/><path fill="#ffdc53" stroke="none" d="M263 357Q253 393 282 422Q306 391 298 357"/>
-<rect x="228" y="328" width="104" height="44" rx="21" fill="#6650cd"/>
-<path fill="#68e3c9" d="M220 266Q92 276 130 349Q161 373 222 306M344 266Q423 285 416 209L452 214Q469 331 357 320"/>
-<g class="hand"><path fill="#ffca43" d="M416 234Q365 182 396 178L411 190Q384 123 412 135L429 169Q426 111 446 124Q455 128 449 173Q477 128 485 151Q490 162 464 193L456 234Z"/></g>
-<path d="M220 249Q170 359 279 357Q386 359 340 249Z"/>
-<path fill="#ff739c" stroke-width="4" d="M280 334Q237 308 262 298Q273 295 280 305Q295 285 308 303Q314 315 280 334Z"/>
-<path d="M280 124V73"/><circle cx="280" cy="68" r="21" fill="#ff739c"/>
-<rect x="120" y="156" width="320" height="91" rx="32" fill="#ffcc48"/>
-<rect x="144" y="105" width="272" height="176" rx="76"/>
-<rect x="165" y="133" width="230" height="126" rx="57" fill="#2d2150"/>
-<g id="gaze" stroke="none"><g class="eyes" fill="#75ffdb"><rect x="214" y="163" width="24" height="48" rx="12"/><rect x="322" y="163" width="24" height="48" rx="12"/></g>
-<g fill="#ff85af"><ellipse cx="209" cy="221" rx="14" ry="7"/><ellipse cx="351" cy="221" rx="14" ry="7"/></g>
-<path d="M261 213Q280 239 299 213" stroke="#fff" fill="none"/></g>
-</g></g>
-<g fill="#fff" stroke-width="4"><use href="#spark" x="161" y="406"/><use href="#spark" x="384" y="66"/></g>
-</svg><span id="hint">Tap me! ✦</span></button></div></header>
+<p>I build data pipelines, forecast product demand, and test how well AI systems work across languages.</p>
+<a class="btn" href="#work">Explore my work ↓</a> <a class="btn alt" href="Drashti-Padhiyar.pdf">Résumé ↗</a> <a class="btn hire" href="mailto:drashtipadhiyar2006@gmail.com?subject=Engineering%20opportunity">Hire me ↗</a></div>
+<div class="scene"><span class="tag">● &nbsp; Open to work</span><img src="drashti.png" width="1254" height="1254" style="height:auto;aspect-ratio:1;object-fit:contain" alt="Illustrated Drashti waving behind her lavender laptop"><button id="bloom" aria-label="Scatter petals"><img src="icon.svg" alt=""></button>
+<div class="wings" aria-hidden="true"><i></i><i></i></div>
+<svg class="sprigs" viewBox="0 0 500 470" aria-hidden="true">
+<g stroke="#211832" stroke-width="3" fill="#75dfba" stroke-linejoin="round"><path d="M86 414Q-5 380 6 287Q63 305 86 414M86 414Q39 312 76 261Q112 333 86 414" /><path fill="#48b18e" d="M410 407Q435 313 496 307Q496 396 410 407M414 411Q403 298 460 254Q465 358 414 411"/>
+<path d="M61 97Q-3 57 16 47T61 97M76 88Q42 15 67 14T76 88" fill="#ffbb59"/></g>
+<g fill="#ffdc5d" stroke="#281d39" stroke-width="3"><path d="M400 21Q404 54 430 58Q405 61 400 94Q395 61 370 58Q396 54 400 21Z"/><path d="M473 167Q475 185 492 189Q476 191 473 213Q469 191 455 189Q470 185 473 167Z"/></g></svg></div></header>
 <div class="band" aria-hidden="true"><div></div></div>
-<section id="about"><small>About me</small><div class="bio"><div><h2>Hi, I’m Drashti!</h2><p>I’m a final-year computer science student at LJ University in Ahmedabad. At Cephei, I went from cleaning ticket sales to forecasting demand for hundreds of products. I like digging into the cases where a good score hides a problem, like a forecast that misses rare sales or an AI judge that misses mistakes in Gujarati.</p></div>
-<div class="stats"><div><strong data-value="1500" data-suffix="">1,500</strong>Products tested</div><div><strong data-value="7" data-suffix="">7</strong>Forecast models</div><div><strong data-value="50" data-suffix="">50</strong>Bilingual questions</div></div></div></section>
-<section id="work"><small>01 / Project portfolio</small><div class="row"><h2>Selected work</h2><a href="https://github.com/dp12806">More on GitHub ↗</a></div>
-<div class="filter"></div><div class="grid">
+
+<section id="contents"><div class="garden" aria-hidden="true"><div class="sun"></div><i style="--height:33%;--delay:-0.0s"><img src="icon.svg" alt=""></i><i style="--height:61%;--delay:-0.7s"><img src="icon.svg" alt=""></i><i style="--height:47%;--delay:-1.4s"><img src="icon.svg" alt=""></i><i style="--height:78%;--delay:-2.0999999999999996s"><img src="icon.svg" alt=""></i><i style="--height:58%;--delay:-2.8s"><img src="icon.svg" alt=""></i></div><div><h2>List of contents</h2><div class="chapters"><a href="#about"><span>01</span>Introduction</a><a href="#vision"><span>02</span>Vision</a><a href="#education"><span>03</span>Education</a><a href="#skills"><span>04</span>Personal skills</a><a href="#experience"><span>05</span>Work experience</a><a href="#professional"><span>06</span>Professional projects</a><a href="#work"><span>07</span>Notable projects</a><a href="#contact"><span>08</span>Contact</a></div></div></section><section id="about"><small>01 / Introduction</small><div class="bio"><div><h2>Hi, I’m Drashti!</h2><p>I’m a final-year computer science student at LJ University in Ahmedabad. At Cephei, I went from cleaning ticket sales to forecasting demand for hundreds of products. I like digging into the cases where a good score hides a problem, like a forecast that misses rare sales or an AI judge that misses mistakes in Gujarati.</p></div>
+<div class="stats"><div><strong data-value="1500" data-suffix="">1,500</strong>Products tested</div><div><strong data-value="7" data-suffix="">7</strong>Forecast models</div><div><strong data-value="50" data-suffix="">50</strong>Bilingual questions</div></div></div></section><div class="duo"><section class="feature" id="vision"><small>02 / Vision</small><h2>AI people can question.</h2><p>I want to build systems that let someone ask why a forecast changed, check where an answer came from, or use a tool in their own language. That’s why I work across data engineering, machine learning and evaluation.</p></section><section id="education" class="feature"><small>03 / Education</small><h2>LJ University</h2><div class="row"><span>B.E. in Computer Science Engineering · 8.37/10 CGPA</span><span>2023 – 2027</span></div></section></div><section id="skills"><small>04 / Personal skills</small><h2>Skills I use</h2>
+<dl><div><dt>AI engineering</dt><dd>Python, FastAPI, LLMs, RAG, LangGraph, MCP, Ollama</dd></div>
+<div><dt>Data engineering</dt><dd>SQL, PySpark, Microsoft Fabric, Delta Lake, PostgreSQL</dd></div>
+<div><dt>Data science &amp; ML</dt><dd>PyTorch, OpenCV, MediaPipe, pandas, NumPy, scikit-learn, LightGBM, demand forecasting, walk-forward backtesting</dd></div>
+<div><dt>Web development</dt><dd>JavaScript, React, React Flow, Node.js, Django REST Framework</dd></div></dl><div class="qualities"><div><h3>Investigating errors</h3>I trace model errors back to individual products and check which assumptions caused the biggest misses.</div><div><h3>Working across languages</h3>I compare English and Gujarati answers by hand to find mistakes an automated evaluator misses.</div><div><h3>Explaining results</h3>I connect forecasts and AI answers to evidence that a business user can check.</div></div></section><section id="experience"><small>05 / Work experience</small><h2>Cephei Infotech</h2>
+<div class="row"><strong>Full-Time AI Data Engineer Intern</strong><span>June – December 2026</span></div>
+<div class="grid"><div><h3>Demand forecasting</h3><p>I forecast monthly sales for 200+ consumer audio products. I modeled sales value and price separately, then traced roughly 90% of unit error to the sales value forecast.</p><p>After adjusting for sparse sales and new launches, my forecasts reached <b>35% weighted mean absolute percentage error</b>, compared with 42% for the existing model and 49% for manual forecasts.</p></div>
+<div><h3>Analytical Brain</h3><p>I helped build a system that answers business questions using company data. It matches terms to tables, checks generated SQL and shows the evidence behind each answer.</p><p>I contributed to onboarding, root cause analysis, forecasting and evaluation tests.</p></div></div>
+</section><section id="professional"><small>06 / Professional projects</small><h2>Built at Cephei</h2><div class="showcase"><a href="#work" data-jump="0"><small>AI engineering ↗</small><h3>Analytical Brain</h3>Follow a revenue drop from the first question to a recovery plan.</a><a href="#work" data-jump="1"><small>Machine learning ↗</small><h3>Demand Forecasting</h3>Compare three forecasts and see how price changes predicted units.</a><a href="#work" data-jump="5"><small>Data engineering ↗</small><h3>Box Office Analytics</h3>Replay a sales batch to see how duplicate rows affect revenue.</a></div></section><section id="work"><small>07 / Notable projects</small><div class="row"><h2>Project index</h2><a href="https://github.com/dp12806">More on GitHub ↗</a></div>
+<div class="filter"></div><div class="studio"><div id="index"></div><div class="grid">
 <article style="grid-column:1/-1"><small>AI engineering · Cephei Infotech</small><h3>Analytical Brain</h3>
 <p>How can a business user check an AI-generated answer? At Cephei, I helped build a tool that turns plain-language questions into SQL, computes results from company data and shows the evidence behind each number.</p>
 <details><summary>My role and how the system works</summary><p>I worked on data onboarding, the question-to-answer flow and the agent that investigates why a metric changed. I also added evaluation tests and review screens so domain experts could check the answers.</p><p>The system uses BGE-M3 embeddings to match business terms to database tables. It checks generated SQL for unsafe operations before running the query.</p>Python · FastAPI · PostgreSQL · BGE-M3 · React</details>
 </article>
+<article><small>Data science · ML engineering · Cephei Infotech</small><h3>Demand Forecasting</h3>
+<p>I forecast monthly demand for 200+ consumer audio SKUs on Flipkart. My hierarchical model reached <b>35% weighted mean absolute percentage error (WMAPE)</b>, compared with 42% for the in-house model and 49% for manual forecasts.</p></article>
+<article><small>Computer vision · AI &amp; ML engineering</small><h3>VisionSense</h3>
+<p>I built an offline desktop app that turns webcam signs into text and speech. My hand landmark classifier reached <b>87.9% accuracy on letters and digits</b> when tested on two people whose signs were excluded from training.</p></article>
 <article><small>Data science · ML engineering</small><h3>Forecasting Showdown</h3>
 <p>TimesFM had the lowest forecast error across 1,500 Walmart products. For items that rarely sold, it underestimated demand by about <b>78%</b>.</p>
 <details><summary>How I measured bias</summary><p>I compared seven methods over three 28-day test windows. Splitting products by sales frequency showed why the average was misleading. Predicting almost zero often worked on quiet days but missed the volume when orders came in.</p>Python · LightGBM · Chronos · TimesFM</details>
@@ -169,22 +344,14 @@ dialog::backdrop{background:#21183eaa}#board{display:grid;grid-template-columns:
 <article><small>Web development</small><h3>Taskify</h3>
 <p>I built a task manager with individual accounts. Users can search their own tasks, group them by category and set priorities for the day.</p>
 <a href="https://github.com/dp12806/Taskify-Task-Management-System">View code ↗</a></article>
-</div></section>
-<section id="skills"><small>02 / Skills</small><h2>Tools I use</h2>
-<dl><div><dt>AI engineering</dt><dd>Python, FastAPI, LLMs, RAG, LangGraph, MCP, Ollama</dd></div>
-<div><dt>Data engineering</dt><dd>SQL, PySpark, Microsoft Fabric, Delta Lake, PostgreSQL</dd></div>
-<div><dt>Data science &amp; ML</dt><dd>pandas, NumPy, scikit-learn, LightGBM, demand forecasting, walk-forward backtesting</dd></div>
-<div><dt>Web development</dt><dd>JavaScript, React, React Flow, Node.js, Django REST Framework</dd></div></dl></section>
-<section id="experience"><small>03 / Experience & education</small><h2>Cephei Infotech</h2>
-<div class="row"><strong>Full-Time AI Data Engineer Intern</strong><span>June – December 2026</span></div>
-<div class="grid"><div><h3>Demand forecasting</h3><p>I forecast monthly sales for 200+ consumer audio products. I modeled sales value and price separately, then traced roughly 90% of unit error to the sales value forecast.</p><p>After adjusting for sparse sales and new launches, my forecasts reached <b>35% weighted mean absolute percentage error</b>, compared with 42% for the existing model and 49% for manual forecasts.</p></div>
-<div><h3>Analytical Brain</h3><p>I helped build a system that answers business questions using company data. It matches terms to tables, checks generated SQL and shows the evidence behind each answer.</p><p>I contributed to onboarding, root cause analysis, forecasting and evaluation tests.</p></div></div>
-<h3>LJ University</h3><div class="row"><span>B.E. in Computer Science Engineering · 8.37/10 CGPA</span><span>2023 – 2027</span></div></section>
+</div></div></section>
+
+
 <section id="play"><small>Mini game</small><h3>Spot the duplicate</h3><p>One ID appears twice in each batch. Can you clean five batches?</p><button id="launch">Play now ▶</button></section>
 <dialog aria-labelledby="gameTitle"><button id="close">Close</button><h3 id="gameTitle">Pick a repeated ID</h3><div id="status" aria-live="polite"></div><div id="board"></div><p id="feedback" aria-live="polite"></p><button id="again">Play again</button></dialog>
-<footer id="contact"><main><h2>Get in touch<b>.</b></h2><a href="mailto:drashtipadhiyar2006@gmail.com">drashtipadhiyar2006@gmail.com ↗</a></main><div><a href="https://www.linkedin.com/in/drashti-padhiyar/">LinkedIn ↗</a><a href="https://github.com/dp12806">GitHub ↗</a></div></footer>
+<footer id="contact"><main><small>08 / Contact</small><h2>Get in touch<b>.</b></h2><a href="mailto:drashtipadhiyar2006@gmail.com">drashtipadhiyar2006@gmail.com ↗</a></main><div><a href="https://www.linkedin.com/in/drashti-padhiyar/">LinkedIn ↗</a><a href="https://github.com/dp12806">GitHub ↗</a></div></footer>
 <script>
-const $=s=>document.querySelector(s),bot=$('#bot'),motion=$('#motion'),body=document.body
+const $=s=>document.querySelector(s),motion=$('#motion'),body=document.body
 const roles=['AI Engineering','Data Science','ML Engineering','Data Engineering']
 $('.band div').innerHTML=('<span>'+roles.concat(roles).map(x=>'<b>✦</b>'+x).join('')+'</span>').repeat(2)
 let paused=matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -194,33 +361,23 @@ function sync(){
  motion.textContent=paused?'▶':'Ⅱ'
  motion.title=paused?'Play motion':'Pause motion'
  motion.setAttribute('aria-label',motion.title)
- if(paused){$('#gaze').removeAttribute('transform');document.querySelectorAll('.pop').forEach(x=>x.remove())}
+ if(paused){document.querySelectorAll('.pop').forEach(x=>x.remove())}
 }
 sync()
 motion.onclick=()=>{paused=!paused;sync();if(paused)document.getAnimations().filter(a=>!a.animationName).forEach(a=>a.cancel())}
-document.onpointermove=e=>{
+$('#bloom').onclick=()=>{if(!quiet())celebrate($('#bloom'))}
+function celebrate(target){
  if(quiet())return
- const r=bot.getBoundingClientRect()
- $('#gaze').setAttribute('transform','translate('+9*Math.tanh((e.clientX-r.left-r.width/2)/140)+' '+7*Math.tanh((e.clientY-r.top-r.height*.4)/120)+')')
-}
-let n=0
-bot.onclick=()=>{
- $('#hint').textContent=['Hello!','નમસ્તે!','नमस्ते!','One more…','✦ Super mode!'][n++%5]
- if(n%5===0&&!quiet())bot.animate([{transform:'scale(1)'},{transform:'scale(1.3) rotate(360deg)'},{transform:'scale(1) rotate(720deg)'}],1100)
- celebrate()
-}
-function celebrate(){
- if(quiet())return
- const r=bot.getBoundingClientRect()
+ const r=target.getBoundingClientRect()
  for(let i=0;i<28;i++){
- const x=document.createElement('i'),a=i*Math.PI/14,d=r.width*(.32+Math.random()*.32)
+ const x=document.createElement('i'),a=i*Math.PI/14,d=90+Math.random()*140
  x.className='pop'
  x.style.cssText='position:fixed;pointer-events:none;z-index:4;width:12px;height:16px;border:2px solid;border-radius:4px;left:'+(r.left+r.width/2)+'px;top:'+(r.top+r.height*.45)+'px;background:'+['#ff729d','#ffdb55','#ac88ff','#75ffce'][i%4]
  body.append(x)
  x.animate([{transform:'scale(0)'},{transform:'translate('+d*Math.cos(a)+'px,'+d*Math.sin(a)+'px) rotate(360deg)',offset:.7},{transform:'translate('+d*Math.cos(a)+'px,'+(d*Math.sin(a)+100)+'px) rotate(500deg)',opacity:0}],{duration:850+Math.random()*300,easing:'ease-out'}).onfinish=()=>x.remove()
  }
 }
-;['All projects',...roles,'Web Development'].forEach((label,i)=>{
+;['All projects',...roles,'Web Development','Computer Vision'].forEach((label,i)=>{
  const b=document.createElement('button')
  b.textContent=label
  $('.filter').append(b)
@@ -228,7 +385,7 @@ function celebrate(){
  b.onclick=()=>{
  document.querySelectorAll('.filter button').forEach(k=>k.setAttribute('aria-pressed',k===b))
  document.querySelectorAll('article').forEach((card,j)=>{
- card.hidden=!!i&&!['1','23','1','4','1','15','5'][j].includes(i)
+ card.hidden=!!i&&!['1','23','136','23','1','4','1','15','5'][j].includes(i)
  card.style.gridColumn= i!==0&&i!==1&&i!==5?'1/-1':j===0?'1/-1':''
  if(!quiet()&&!card.hidden)card.animate([{opacity:0,transform:'translateY(20px)'},{opacity:1,transform:'none'}],{duration:350})
  })
@@ -256,14 +413,97 @@ function bar(label,num,max=100,text=num+'%'){
 }
 const datasets=[
 ['Seasonal naïve',1.024,.876,1.363],['AutoETS',.863,.700,1.233],['Croston',.906,.731,1.307],['TSB',.892,.735,1.250],['LightGBM',.889,.696,1.327],['Chronos-Bolt',.776,.679,.995],['TimesFM',.762,.666,.979]]
+const money=n=>'₹'+n.toLocaleString('en-IN')
+const table=(titles,rows)=>'<div class="scrollTable"><table><thead><tr>'+titles.map(t=>'<th>'+t+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(t=>'<td>'+t+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'
+const insight=(n,t)=>'<div class="finding"><strong>'+n+'</strong><span>'+t+'</span></div>'
+const shops=[['Earbuds',200,125,1200],['Speakers',60,75,2000],['Headsets',40,45,1800]]
+function shop(i){
+ const data=shops.map(([name,x,y,p])=>[name,x*p,y*p,(y-x)*p])
+ const sum=k=>data.reduce((n,r)=>n+r[k],0)
+ const loss=sum(1)-sum(2)
+ return [insight('−'+money(loss),'Revenue fell '+(loss/sum(1)*100).toFixed(1)+'% month over month, despite gains in two categories.')+table(['Product','July','August'],[...data.map(r=>[r[0],money(r[1]),money(r[2])]),['Total',money(sum(1)),money(sum(2))]]),
+ insight('−75 units','Earbud sales explain the decline. Prices stayed flat. Speakers and headsets recovered ₹39,000 of the ₹90,000 loss.')+table(['Product','Units · Jul → Aug','Revenue change'],shops.map(([name,x,y],k)=>[name,x+' → '+y,(y>x?'+':'−')+money(Math.abs(data[k][3]))])),
+ insight('43 more earbuds','At ₹1,200 each, 43 extra sales would cover the ₹51,000 gap. Adjust units to check the break-even point.')+'<label>Extra units <input id="units" type="range" min="0" max="75" value="43"></label><output id="gap"></output>'][i]
+}
+const seconds=[25.8,99.5,18.1,35.9,10,44.1,337.1]
+function models(i,limit=350){
+ const rows=datasets.map((r,j)=>[r[0],r[i+1],seconds[j]]).filter(r=>r[2]<=limit).sort((a,b)=>a[1]-b[1])
+ return insight(rows[0][0],'Lowest WMAPE within '+limit+' seconds per window. '+rows.length+' of 7 models qualify.')+rows.map(r=>bar(r[0],r[1],1.4,r[1].toFixed(3)+' · '+r[2]+'s')).join('')+'<p>Lower WMAPE is better. Timings come from my benchmark runs and vary by hardware.</p>'
+}
+const attacks=[12,7,18,0,0],normal=[54,57,60,58,57]
+function safety(i){
+ const a=attacks[i],b=normal[i]
+ return insight(a+' / 150','Successful attacks in the test set. '+['No additional defense.','A stronger system prompt still allowed seven attacks.','Highlighting untrusted content allowed more attacks than the baseline.','The tool checked permission before sending email. Two fewer normal tasks succeeded than at the previous layer.','A second model read untrusted content. It did not lower attack success any further.'][i])+bar('Attacks that succeeded',a,150,a+' / 150')+bar('Normal tasks completed',b,90,b+' / 90')+'<small>Compared with no defense</small><p>'+(a-12>0?'+':'')+(a-12)+' successful attacks · '+(b-54>=0?'+':'')+(b-54)+' completed normal tasks</p>'
+}
+const graphData=[
+ ['Rainfall','Reservoirs','Hydropower','Electricity','Rain fills reservoirs. Stored water drives turbines to generate electricity.',['replenishes','supply','produces']],
+ ['Traffic','Air quality','Health alerts','Outdoor plans','Vehicle emissions affect air quality. Poor air quality triggers warnings that can change outdoor plans.',['affects','triggers','change']],
+ ['Promotions','Demand','Stock levels','Restocking','A discount lifts demand. Higher sales lower available stock and can trigger another order.',['increase','reduces','guide']]]
+function graph(i){
+ const r=graphData[i]
+ return '<blockquote>'+r[4]+'</blockquote><div class="graph">'+r.slice(0,4).map((t,k)=>'<button data-node="'+k+'" aria-pressed="'+(k===1)+'">'+t+'</button>').join('')+'</div><output id="edge"></output>'
+}
+let tasks=[['Check missing SKU prices','Data',true,false],['Backtest new forecast','ML',true,false],['Write release notes','Docs',false,false],['Validate SQL totals','Data',false,true]]
+function todo(i){
+ return insight(tasks.filter(r=>r[3]).length+' / 4','Release tasks complete · Changes stay in this tab.')+tasks.map(([t,c,high,done],k)=>i===1&&(!high||done)||i===2&&!done?'':'<label class="task"><input type="checkbox" data-task="'+k+'" '+(done?'checked':'')+'><span>'+t+'</span><small>'+c+(high?' · High':'')+'</small></label>').join('')+'<button class="resetTasks">Reset list</button>'
+}
 const demos=[
-['Ask about the shop · simulated data',['What sold most?','How much revenue?','What changed?'],i=>['<strong>Headphones led by 30 units.</strong>'+bar('Headphones',80,100,'80 units')+bar('Speakers',50,100,'50 units'),'<strong>₹180,000 this month</strong><br>80 headphones × ₹1,000 + 50 speakers × ₹2,000.','<strong>Revenue grew 20%.</strong><br>Headphone sales rose from 50 to 80 units. Speaker sales stayed flat. The extra 30 headphones account for the ₹30,000 gain.'][i]],
-['WMAPE · lower is better',['All products','Smooth','Intermittent'],i=>datasets.slice().sort((a,b)=>a[i+1]-b[i+1]).map(r=>bar(r[0],r[i+1],1.4,r[i+1].toFixed(3))).join('')],
-['Vector retrieval · 50 questions',['English','ગુજરાતી'],i=>bar('Hand-graded score',i?30:68)+bar('Automated judge',i?79:77)+bar('Document hit@5',100)+'<small>Retrieval measured on 40 answerable questions</small>'],
-['Follow one ticket sale · sample rows',['Bronze','Silver','Gold'],i=>'<div class="pipe"><i style="left:'+[0,45,90][i]+'%">🎟️</i></div>'+['Raw import · Two copies of ticket A17, each with a price stored as text “250”.','Clean records · One ticket A17. Price converted to the number 250.','Reporting · ₹250 revenue, one ticket sold. Replaying the same import adds ₹0.'][i]],
-['Layered defenses · select a level',['None','Prompt','Spotlight','Gate','Reader'],i=>bar('Attack success',[8,4.7,12,0,0][i])+bar('Normal task success',[60,63.3,66.7,64.4,63.3][i])+['No added protection.','Stronger instructions.','Mark untrusted text.','Require permission at the email tool.','Also isolate document reading in a second model.'][i]],
-['Explore a sample graph',['Data','Forecast','Decision'],i=>'<div class="nodes">'+[['History','Sales','Price'],['Sales','Demand','Season'],['Demand','Stock','Budget']][i].map(t=>'<span>'+t+'</span>').join('')+'</div>'+['Sales records connect past orders with their prices.','Sales and seasonality help estimate future demand.','Demand and budget inform the next stock order.'][i]],
-['Sort a sample task list',['All','High priority','Study'],i=>['Finish model report · Study · High','Review pull request · Work · High','Read ML notes · Study · Low'].filter(x=>!i||x.includes(i===1?'High':'Study')).join('<br>')]]
+ ['Why did August revenue fall? · Simulated sales',['Compare months','Find the driver','Model a recovery'],shop],
+ ['Which model fits a runtime budget? · M5 benchmark',['All products','Smooth','Intermittent'],i=>'<label>Max seconds per window <input type="range" id="time" min="10" max="350" step="5" value="350"></label><div id="ranking">'+models(i)+'</div>'],
+ ['Can we trust the automated grade? · Vector retrieval',['English','ગુજરાતી','Compare gaps'],i=>i===2?insight('38 points','Human scores fell from 68% to 30% in Gujarati. The automated judge scored Gujarati two points higher than English.')+table(['Measure','English','Gujarati'],[['Hit@5','100%','100%'],['Judge','77%','79%'],['Human','68%','30%']]):insight(i?'49 points':'9 points','Gap between automated and human grading. '+(i?'The judge missed weaknesses in Gujarati answers.':'The English scores agreed more closely.'))+bar('Correct document in top 5',100)+bar('Automated judge',i?79:77)+bar('Human grade',i?30:68)+'<small>50 paired questions · 40 answerable for retrieval</small>'],
+ ['What happens when a sales batch runs twice? · Simulation',['Bronze · Raw','Silver · Clean','Gold · Replay'],i=>[table(['Ticket','Screen','Raw price'],[['A17','01','“250”'],['A17','01','“250”'],['B32','02','“300”']])+'<p>Adding all three rows would report ₹800. Check the repeated ticket ID.</p>',table(['Ticket','Screen','Price'],[['A17','01','₹250'],['B32','02','₹300']])+insight('₹550','Two distinct tickets. Prices are numeric and duplicate A17 is removed.'),'<div id="batch"></div><button id="replay">Replay clean batch ↻</button>'][i]],
+ ['Which defense protects the email tool? · Cumulative layers',['Baseline','Prompt','Spotlight','Permission gate','Second model'],safety],
+ ['Explore relationships · Illustrative graphs',['Energy','Air quality','Retail'],graph],
+ ['Plan a model release · Sample workspace',['All tasks','Urgent & open','Completed'],todo]]
+function attach(box,j,i){
+ const find=q=>box.querySelector(q)
+ if(j===1&&i===1){
+ const slider=find('#price')
+ slider.oninput=()=>find('#volume').textContent=money(+slider.value)+' per unit → '+(600000/slider.value).toFixed(0)+' forecast units'
+ slider.oninput();return
+ }
+ const input=find('input[type=range]')
+ if(input){
+ input.oninput=()=>{
+ const n=+input.value
+ if(j===3)find('#ranking').innerHTML=models(i,n)
+ else find('#gap').textContent=n+' extra units · '+money(381000+n*1200)+' total · '+money(Math.abs(n*1200-51000))+(n*1200>=51000?' above July':' below July')
+ }
+ input.oninput()
+ }
+ if(j===5&&i===2){
+ let runs=0
+ const update=()=>{runs++;find('#batch').innerHTML=insight('Run '+runs,'Both loads receive the same two tickets.')+bar('Append only',runs*550,runs*550,money(runs*550))+bar('Merge on ticket ID',550,runs*550,'₹550')+'<p>Overstatement from appending every run: '+money((runs-1)*550)+'</p>'}
+ find('#replay').onclick=update;update()
+ }
+ if(j===7){
+ const r=graphData[i]
+ box.querySelectorAll('[data-node]').forEach((b,k)=>b.onclick=()=>{
+ box.querySelectorAll('[data-node]').forEach(t=>t.setAttribute('aria-pressed',t===b))
+ find('#edge').textContent=[k-1,k].filter(x=>x>=0&&x<3).map(x=>r[x]+' → '+r[5][x]+' → '+r[x+1]).join('  •  ')
+ })
+ find('[data-node="1"]').click()
+ }
+ if(j===8){
+ const refresh=()=>{find('.result').innerHTML=todo(i);attach(box,j,i)}
+ box.querySelectorAll('[data-task]').forEach(b=>b.onchange=()=>{tasks[+b.dataset.task][3]=b.checked;refresh()})
+ find('.resetTasks').onclick=()=>{tasks.forEach((r,k)=>r[3]=k===3);refresh()}
+ }
+}
+
+flows.splice(1,0,['Portfolio','Category','Product family','SKU'],['Webcam','Hand landmarks','Classifier','Text','Speech'])
+notes.splice(1,0,
+'I modeled gross merchandise value (GMV) and price separately. Backtests traced about 90% of unit error to the GMV forecast. For rarely sold products I estimated sale probability and quantity separately. For new launches I borrowed patterns from the product family. I checked each change with walk-forward backtests.',
+'OpenCV and MediaPipe process webcam input locally. I compared a multilayer perceptron (MLP) with an SVM and a random forest for letters and digits. Moving signs follow a separate PyTorch LSTM ensemble that processes sequences. I built the desktop interface with PySide6.')
+demos.splice(1,0,
+['How much did forecast error fall?',['Compare methods','Inspect unit error','Review impact'],i=>[
+bar('Manual',49)+bar('In-house',42)+bar('My forecast',35)+insight('14 points','Lower WMAPE than manual forecasting. That is a 28.6% relative reduction in error.'),
+insight('≈90%','Share of unit error traced to GMV in backtests. Try the illustrative price scenario below with a fixed ₹6,00,000 GMV forecast.')+'<label>Forecast selling price <input type="range" id="price" min="1000" max="3000" step="100" value="1500"></label><output id="volume"></output>',
+insight('162,000','Fewer units mispredicted compared with the manual forecast in the July–August review.')+'<p>I ranked SKUs by their contribution to error and corrected systematic over- or underforecasting at the family level.</p>'][i]],
+['How does the app recognize signs? · Pipeline walkthrough',['Letters & digits','Moving signs','Unseen signers'],i=>[
+insight('36 classes','The model distinguishes A–Z and 0–9 from the relative positions of hand landmarks.')+'<div class="steps"><span>Camera frame</span> → <span>Landmarks</span> → <span>MLP</span> → <span>Character</span></div>',
+insight('Across frames','A single hand pose can miss the movement that defines a sign. The LSTM ensemble uses a sequence of observations to recognize motion.')+'<div class="steps"><span>Video sequence</span> → <span>LSTM ensemble</span> → <span>Text & speech</span></div>',
+bar('Correct classifications',87.9)+bar('Incorrect classifications',12.1)+insight('2 signers','I held out both people from training to test generalization to new signers. This score covers letters and digits only. ')][i]])
 cards.forEach((card,j)=>{
  const [title,opts,render]=demos[j],box=document.createElement('div')
  box.className='lab'
@@ -280,7 +520,7 @@ cards.forEach((card,j)=>{
  box.querySelector('.choices').append(btn)
  btn.onclick=()=>{
  box.querySelectorAll('button').forEach(k=>k.setAttribute('aria-pressed',btn===k))
- box.querySelector('.result').innerHTML=render(i)
+ box.querySelector('.result').innerHTML=render(i);attach(box,j,i)
  if(!quiet())box.querySelector('.result').animate([{opacity:.4,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:250})
  }
  if(i===0)btn.click()
@@ -295,14 +535,12 @@ function mode(){
  theme.textContent=night?'☀':'☾'
  theme.setAttribute('aria-label',night?'Switch to day':'Switch to night')
  recruit.setAttribute('aria-pressed',formal)
- recruit.textContent=formal?'Playful view':'Recruiter view'
+ recruit.textContent=formal?'Studio view':'Recruiter view';$('#work h2').textContent=formal?'Selected engineering work':'Project index'
  document.getAnimations().forEach(a=>{if(quiet()&&!a.animationName)a.cancel()})
 }
 theme.onclick=()=>{night=!night;mode()}
-recruit.onclick=()=>{formal=!formal;mode();$('.filter button').click();document.querySelectorAll('article details').forEach(d=>d.open=formal)}
+recruit.onclick=()=>{formal=!formal;mode();$('.filter button').click();document.querySelectorAll('article details').forEach(d=>d.open=false)}
 mode()
-const dock=()=>bot.classList.toggle('dock',$('header').getBoundingClientRect().bottom<100)
-addEventListener('scroll',dock,{passive:true});dock()
 let last=0
 addEventListener('pointermove',e=>{
  if(quiet()||e.pointerType!=='mouse'||e.timeStamp-last<95)return
@@ -325,11 +563,10 @@ const observe=new IntersectionObserver(entries=>entries.forEach(({target:t,isInt
  const total=Number(t.dataset.value),start=performance.now()
  function tick(now){let f=quiet()?1:Math.min(1,(now-start)/950);t.textContent=Math.round(total*f).toLocaleString('en-US')+t.dataset.suffix;if(f<1)requestAnimationFrame(tick)}
  requestAnimationFrame(tick)
- }else if(t.matches('footer')){celebrate();$('#hint').textContent='Say hello!'}
+ }else if(t.matches('footer')){celebrate(t)}
  else t.animate([{transform:'translateY(35px)',opacity:.1},{transform:'translateY(-6px)',opacity:1,offset:.8},{transform:'none'}],{duration:580})
 }),{threshold:.08})
-document.querySelectorAll('article,footer,.stats strong,#experience h2,#experience>h3').forEach(t=>observe.observe(t))
-cards.forEach((card,i)=>card.onpointerenter=()=>{if(!quiet()&&bot.classList.contains('dock')){$('#hint').textContent=['Ask me!','Compare!','નમસ્તે!','Tickets!','Gate on!','Connect!','Focus!'][i];bot.animate([{rotate:'0deg'},{rotate:'-12deg'},{rotate:'0deg'}],350)}})
+document.querySelectorAll('article,footer,.stats strong,#contents a,.feature,#skills dl div,#experience h2,#experience>h3').forEach(t=>observe.observe(t))
 let score,round
 function puzzle(){
  const board=$('#board')
@@ -356,6 +593,49 @@ function reset(){score=round=0;$('#again').hidden=true;$('#feedback').textConten
 $('#again').onclick=reset
 $('#launch').onclick=()=>{game.showModal();reset()}
 $('#close').onclick=()=>game.close()
-</script></html>
+
+const list=$('#index')
+function selectCase(i){
+ cards.forEach((card,k)=>{
+ card.classList.toggle('current',i===k)
+ list.children[k].setAttribute('aria-pressed',i===k)
+ })
+ if(!quiet())cards[i].animate([{opacity:.3,translate:'0 9px'},{opacity:1,translate:'0 0'}],260)
+}
+cards.forEach((card,i)=>{
+ const item=document.createElement('button')
+ item.innerHTML='<span>0'+(i+1)+'</span>'+card.querySelector('h3').textContent
+ item.onclick=()=>selectCase(i)
+ list.append(item)
+})
+$('.filter').addEventListener('click',e=>{
+ if(!e.target.closest('button'))return
+ cards.forEach((card,i)=>list.children[i].hidden=card.hidden)
+ selectCase(cards.findIndex(c=>!c.hidden))
+ list.scrollLeft=0
+})
+selectCase(0)
+
+const stacks=['Python · FastAPI · PostgreSQL · BGE-M3','Python · pandas · LightGBM · SQL','PyTorch · scikit-learn · OpenCV · MediaPipe · PySide6','LightGBM · TimesFM · Chronos · Python','BM25 · BGE-M3 · Ollama','Fabric · PySpark · Delta Lake · T-SQL','MCP · Ollama · Python','n8n · Groq · React Flow','Accounts · Search · Priorities']
+cards.forEach((c,j)=>{
+ const stack=document.createElement('div')
+ stack.className='stack'
+ stack.innerHTML=stacks[j].split(' · ').map(x=>'<span>'+x+'</span>').join('')
+ c.querySelector('p').after(stack)
+ const open=document.createElement('button')
+ open.className='openDemo'
+ open.textContent='Explore demo ↗'
+ open.onclick=()=>{recruit.click();list.children[j].click();c.scrollIntoView({block:'start'});list.scrollLeft=list.children[j].offsetLeft-list.children[0].offsetLeft}
+ c.querySelector('details').after(open)
+})
+document.querySelectorAll('[data-jump]').forEach(link=>link.onclick=()=>{
+ $('.filter button').click()
+ const item=list.children[Number(link.dataset.jump)]
+ item.click()
+ list.scrollLeft=item.offsetLeft-list.children[0].offsetLeft
+})
+if(location.hash==='#recruiter')recruit.click();</script></html>
+
+
 
 
