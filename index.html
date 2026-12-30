@@ -16,7 +16,7 @@
 *{box-sizing:border-box}body{margin:auto;width:88%;max-width:1160px;background:#f8f9f5;color:#101f36;font:16px/1.55 Arial,sans-serif;--blue:#244cda;--line:#d1d8dd}a{color:inherit;text-decoration:none;font-weight:600}a:hover,summary:hover{color:var(--blue)}nav,header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:24px}nav{height:85px;border-bottom:1px solid var(--line);font-size:14px}nav a:first-child{margin-right:auto;font-size:25px;letter-spacing:-2px}b,small,summary{color:var(--blue)}header{padding:85px 0;position:relative}header div{width:54%}small{font: bold 12px/1.6 Consolas,monospace;letter-spacing:1px;text-transform:uppercase}h1,h2,h3{line-height:1;letter-spacing:-.055em;margin:22px 0}h1{font-size:clamp(70px,8vw,111px);line-height:.91}h2{font-size:clamp(37px,4vw,56px)}h3{font-size:29px;letter-spacing:-.04em}p{color:#49586b;max-width:60ch}header p{font-size:19px;max-width:450px;margin-bottom:32px}.btn{display:inline-block;background:var(--blue);color:white;padding:13px 21px;border-radius:7px;margin-right:20px}.btn:hover{background:#122c87;color:white}canvas{width:46%;height:auto;min-width:0}section,footer{border-top:1px solid var(--line);padding:52px 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:30px}article{padding:32px;background:white;border:1px solid var(--line);border-radius:12px}article a,footer a{color:var(--blue)}article p{margin:18px 0}summary{cursor:pointer;font-weight:bold}details{margin:20px 0}footer{flex-wrap:wrap}footer div{display:flex;gap:20px}footer h2{margin-top:0}footer a{overflow-wrap:anywhere}footer main{min-width:0}
 @media(max-width:760px){nav{gap:13px;font-size:13px;height:65px}header{display:block;padding:50px 0 10px}header div,canvas{width:100%}canvas{max-height:290px;object-fit:contain}h1{font-size:16vw}.grid{grid-template-columns:1fr}article{padding:23px}.row{display:block}section{padding:32px 0}header p{font-size:17px}}
  
-body{--blue:#5628b9;--ink:#26193e;--line:#26193e;color:var(--ink);font-family:'Trebuchet MS',Arial,sans-serif;background:#fff9e9 radial-gradient(#e9dfcf 1px,transparent 1.5px) 0 0/24px 24px;overflow-x:clip}
+body{--blue:#5628b9;--ink:#26193e;--line:#26193e;color:var(--ink);font-family:'Trebuchet MS',Arial,sans-serif;background:#fff9e9 radial-gradient(#e9dfcf 1px,transparent 1.5px) 0 0/24px 24px;overflow-x:visible}
 button{cursor:pointer;color:inherit;font:inherit;font-weight:bold}
 nav{border:0}nav a:first-child{background:#ffcf43;padding:2px 11px;border:3px solid;border-radius:14px;transform:rotate(-7deg);box-shadow:3px 3px var(--ink)}
 #motion,.filter button,.btn,#hint{border:2.5px solid var(--ink);border-radius:60px;box-shadow:4px 4px var(--ink);background:#fff;color:var(--ink);transition:.22s}
@@ -56,13 +56,61 @@ footer{background:#ffcf43;padding:5%;margin:30px 0 60px}
 dt{font-size:20px;font-weight:bold}dd{margin:6px 0 0}
 #skills{padding-bottom:0}article:nth-child(6){background:#ffdda8}article:nth-child(7){background:#c8efac}
 @media(max-width:760px){#experience .row{display:grid;gap:5px}#skills dl{grid-template-columns:1fr}nav a:nth-child(4){display:block}nav a:nth-child(5){display:none}nav{gap:7px}}
-html{overflow-x:clip}</style>
-<nav><a href="#">DP<b>.</b></a><a href="#work">Projects</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#contact">Contact ↗</a><button id="motion" aria-label="Pause motion">Ⅱ</button></nav>
+html{overflow-x:clip}
+nav button,.choices button,#play button,dialog button{border:2px solid #26193e;border-radius:30px;background:#fffaf0;color:#26193e;padding:7px 14px}
+#motion{padding:0}nav{gap:17px}#theme{font-size:20px;line-height:1}button[aria-pressed=true],.choices button:hover{background:#26193e;color:white}
+header .scene{aspect-ratio:1;width:48%;position:relative;isolation:isolate}
+.scene:before{content:'';position:absolute;inset:6% 6% 1%;border-radius:50%;background:#c9afff;border:3px solid #26193e;box-shadow:6px 7px #26193e;z-index:-1}
+.scene img{width:86%;margin:4% 7% 0;display:block;filter:drop-shadow(0 5px #26193e)}
+.scene:after{content:'✦';position:absolute;top:7%;left:6%;font-size:65px;color:#ffce42;-webkit-text-stroke:2px #26193e;animation:shine 2s infinite alternate}
+#bot{position:absolute;top:0;right:-2%;width:35%;z-index:5;margin:0;color:#26193e}
+#hint{padding:3px 10px;bottom:-7%;font-size:14px;white-space:nowrap}
+#bot.dock{position:fixed;right:15px;top:auto;bottom:32px;width:100px}
+#bot.dock #hint{font-size:12px;right:0}
+.hire{background:#92eac7}header .btn{padding:11px 17px}
+#about{padding-bottom:0}.bio{display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:5%}
+.stats{display:flex;gap:15px;justify-content:space-between;text-align:center}.stats strong{display:block;font:900 clamp(25px,3.2vw,46px) 'Arial Black',Arial;letter-spacing:-2px;color:#6733bf}
+.lab{background:#fffaf0;border:2px solid;border-radius:18px;padding:18px;margin:18px 0;color:#26193e;font-size:15px}
+.choices,.steps,.nodes{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin:12px 0}
+.choices button{font-size:13px;padding:6px 10px}
+.meter strong{float:right}.meter i{display:block;background:#ece4f7;margin:3px 0 8px;border-radius:10px}
+.meter u{display:block;height:9px;background:#8450ce;border-radius:12px;animation:grow .55s;transform-origin:left}
+@keyframes grow{from{transform:scaleX(0)}}
+.steps span,.nodes span{background:white;border:2px solid;border-radius:13px;padding:6px 10px;font-weight:bold;font-size:14px}
+.steps i{font-style:normal}.nodes{justify-content:space-between;position:relative;isolation:isolate;gap:0}
+.nodes:before{content:'';position:absolute;width:100%;height:2px;background:#26193e;z-index:-1}
+.nodes span:nth-child(2){background:#94eccb;border-radius:50%;padding:20px 9px}
+.pipe{position:relative;border-bottom:3px dashed;margin:35px 0 22px}.pipe i{position:absolute;bottom:-19px;font-size:24px;animation:ride .55s}
+@keyframes ride{from{left:0}}
+#experience{border-left:3px solid;margin:66px 0 30px 14px;padding:0 0 0 30px}
+#experience h2,#experience>h3{position:relative}
+#experience h2:before,#experience>h3:before{content:'';position:absolute;left:-46px;top:25%;width:22px;height:22px;background:#ffcf43;border:3px solid #26193e;border-radius:50%}
+#experience>h3:before{background:#ff90b3}
+#play{padding:25px 0}#play button{background:#cdb3ff;box-shadow:4px 4px #26193e}
+dialog{width:min(440px,90vw);padding:26px;border:3px solid;border-radius:26px;background:#fff9e9;color:#26193e}
+dialog::backdrop{background:#21183eaa}#board{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px auto}
+#board button{font-size:20px;background:#cdb3ff;border-radius:15px;padding:16px 0}#close{float:right}
+.night{background:#1d1734 radial-gradient(#51446d 1px,transparent 1.6px) 0 0/27px 27px;color:#fff9e9}
+.night :is(header,section,nav)>a:not(.btn),.night section>small,.night section> .row>a,.night p,.night .stats strong{color:#f5eaff}
+.night nav a:first-child,.night article,.night footer,.night #skills dl,.night article p,.night footer a{color:#26193e}
+.night .scene:before{background:#574689}.night .eyes{animation:none;transform:scaleY(.12)}.night .hand{animation:none}
+.night #bot:before{content:'z Z';position:absolute;top:0;right:10%;color:white;animation:bob 3s infinite}
+.night .scene:after{content:'☾';color:#fff0a6}
+.star{position:fixed;pointer-events:none;z-index:9;color:#975ade}
+.recruit{background:#fff;color:#26193e}.recruit :is(.lab,.band,#play,#bot,.scene:before,.scene:after,#motion,#theme){display:none}
+.recruit article,.recruit footer{background:white;box-shadow:none;border:1px solid #c8c5d2;border-radius:12px}
+.recruit .scene{width:25%}.recruit header{padding:20px 0}.recruit header>div:first-child{width:72%}.recruit h1{font-size:44px}.recruit h1 br{display:none}.recruit em{margin-left:12px;color:inherit;text-shadow:none;-webkit-text-stroke:0}
+.recruit section{padding-top:18px}.recruit *{animation:none!important;transition:none!important;translate:none!important}
+@media(max-width:970px){nav{gap:9px}nav a[href="#contact"],nav a[href="#skills"]{display:none}header .btn{padding:9px 12px;font-size:14px;margin-right:6px}}
+@media(max-width:760px){header .scene{width:min(90%,390px);margin:25px auto 10px}.bio{display:block}.stats{font-size:13px;margin-top:22px}nav a[href="#experience"],nav a[href="#about"]{display:none}nav button{padding:6px 8px}nav{font-size:12px;gap:5px}#bot.dock{width:64px;right:5px;bottom:12px}#bot.dock #hint{display:none}.recruit .scene{display:none}.recruit header>div:first-child{width:100%}.recruit h1{font-size:9vw}.lab{padding:12px;margin:16px -10px}.nodes span{padding:5px;font-size:12px}header .btn{font-size:13px;padding:9px 10px}#theme{font-size:16px}footer{padding-bottom:64px}}
+@media(max-width:365px){nav a[href="#work"]{display:none}}
+</style>
+<nav><a href="#">DP<b>.</b></a><a href="#about">About</a><a href="#work">Projects</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#contact">Contact ↗</a><button id="recruit">Recruiter view</button><button id="theme" aria-label="Switch to night">☾</button><button id="motion" aria-label="Pause motion">Ⅱ</button></nav>
 <header><div><small>● Open to work · Ahmedabad, India</small>
 <h1>Drashti<br><em>Padhiyar</em></h1>
 <p>I’m an AI &amp; data engineer. I build data pipelines, forecast product demand, and test how well AI systems work across languages.</p>
-<a class="btn" href="#work">View projects ↓</a> <a class="btn alt" href="Drashti-Padhiyar.pdf">Résumé ↗</a></div>
-<button id="bot" aria-label="Play with the robot">
+<a class="btn" href="#work">View projects ↓</a> <a class="btn alt" href="Drashti-Padhiyar.pdf">Résumé ↗</a> <a class="btn hire" href="mailto:drashtipadhiyar2006@gmail.com?subject=Engineering%20opportunity">Hire me ↗</a></div>
+<div class="scene"><img src="drashti.png" width="1254" height="1254" style="height:auto;aspect-ratio:1;object-fit:contain" alt="Illustrated Drashti waving behind her lavender laptop"><button id="bot" aria-label="Play with the robot">
 <svg viewBox="0 0 560 500" fill="#fffaf1" stroke="#26193e" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
 <defs><path id="spark" d="M0 -31 Q4 -5 25 0 Q4 4 0 31 Q-5 5 -25 0 Q-5 -5 0 -31Z"/></defs>
 <circle cx="282" cy="251" r="205" fill="#cab5ff"/>
@@ -89,8 +137,10 @@ html{overflow-x:clip}</style>
 <path d="M261 213Q280 239 299 213" stroke="#fff" fill="none"/></g>
 </g></g>
 <g fill="#fff" stroke-width="4"><use href="#spark" x="161" y="406"/><use href="#spark" x="384" y="66"/></g>
-</svg><span id="hint">Tap me! ✦</span></button></header>
+</svg><span id="hint">Tap me! ✦</span></button></div></header>
 <div class="band" aria-hidden="true"><div></div></div>
+<section id="about"><small>About me</small><div class="bio"><div><h2>Hi, I’m Drashti!</h2><p>I’m a final-year computer science student at LJ University in Ahmedabad. At Cephei, I went from cleaning ticket sales to forecasting demand for hundreds of products. I like digging into the cases where a good score hides a problem, like a forecast that misses rare sales or an AI judge that misses mistakes in Gujarati.</p></div>
+<div class="stats"><div><strong data-value="1500" data-suffix="">1,500</strong>Products tested</div><div><strong data-value="7" data-suffix="">7</strong>Forecast models</div><div><strong data-value="50" data-suffix="">50</strong>Bilingual questions</div></div></div></section>
 <section id="work"><small>01 / Project portfolio</small><div class="row"><h2>Selected work</h2><a href="https://github.com/dp12806">More on GitHub ↗</a></div>
 <div class="filter"></div><div class="grid">
 <article style="grid-column:1/-1"><small>AI engineering · Cephei Infotech</small><h3>Analytical Brain</h3>
@@ -130,12 +180,15 @@ html{overflow-x:clip}</style>
 <div class="grid"><div><h3>Demand forecasting</h3><p>I forecast monthly sales for 200+ consumer audio products. I modeled sales value and price separately, then traced roughly 90% of unit error to the sales value forecast.</p><p>After adjusting for sparse sales and new launches, my forecasts reached <b>35% weighted mean absolute percentage error</b>, compared with 42% for the existing model and 49% for manual forecasts.</p></div>
 <div><h3>Analytical Brain</h3><p>I helped build a system that answers business questions using company data. It matches terms to tables, checks generated SQL and shows the evidence behind each answer.</p><p>I contributed to onboarding, root cause analysis, forecasting and evaluation tests.</p></div></div>
 <h3>LJ University</h3><div class="row"><span>B.E. in Computer Science Engineering · 8.37/10 CGPA</span><span>2023 – 2027</span></div></section>
+<section id="play"><small>Mini game</small><h3>Spot the duplicate</h3><p>One ID appears twice in each batch. Can you clean five batches?</p><button id="launch">Play now ▶</button></section>
+<dialog aria-labelledby="gameTitle"><button id="close">Close</button><h3 id="gameTitle">Pick a repeated ID</h3><div id="status" aria-live="polite"></div><div id="board"></div><p id="feedback" aria-live="polite"></p><button id="again">Play again</button></dialog>
 <footer id="contact"><main><h2>Get in touch<b>.</b></h2><a href="mailto:drashtipadhiyar2006@gmail.com">drashtipadhiyar2006@gmail.com ↗</a></main><div><a href="https://www.linkedin.com/in/drashti-padhiyar/">LinkedIn ↗</a><a href="https://github.com/dp12806">GitHub ↗</a></div></footer>
 <script>
 const $=s=>document.querySelector(s),bot=$('#bot'),motion=$('#motion'),body=document.body
 const roles=['AI Engineering','Data Science','ML Engineering','Data Engineering']
 $('.band div').innerHTML=('<span>'+roles.concat(roles).map(x=>'<b>✦</b>'+x).join('')+'</span>').repeat(2)
 let paused=matchMedia('(prefers-reduced-motion: reduce)').matches
+function quiet(){return paused||body.classList.contains('recruit')}
 function sync(){
  body.classList.toggle('paused',paused)
  motion.textContent=paused?'▶':'Ⅱ'
@@ -144,16 +197,20 @@ function sync(){
  if(paused){$('#gaze').removeAttribute('transform');document.querySelectorAll('.pop').forEach(x=>x.remove())}
 }
 sync()
-motion.onclick=()=>{paused=!paused;sync()}
+motion.onclick=()=>{paused=!paused;sync();if(paused)document.getAnimations().filter(a=>!a.animationName).forEach(a=>a.cancel())}
 document.onpointermove=e=>{
- if(paused)return
+ if(quiet())return
  const r=bot.getBoundingClientRect()
  $('#gaze').setAttribute('transform','translate('+9*Math.tanh((e.clientX-r.left-r.width/2)/140)+' '+7*Math.tanh((e.clientY-r.top-r.height*.4)/120)+')')
 }
 let n=0
 bot.onclick=()=>{
- $('#hint').textContent=['Hi, human!','નમસ્તે!','Data party!','Beep boop!'][n++%4]
- if(paused)return
+ $('#hint').textContent=['Hello!','નમસ્તે!','नमस्ते!','One more…','✦ Super mode!'][n++%5]
+ if(n%5===0&&!quiet())bot.animate([{transform:'scale(1)'},{transform:'scale(1.3) rotate(360deg)'},{transform:'scale(1) rotate(720deg)'}],1100)
+ celebrate()
+}
+function celebrate(){
+ if(quiet())return
  const r=bot.getBoundingClientRect()
  for(let i=0;i<28;i++){
  const x=document.createElement('i'),a=i*Math.PI/14,d=r.width*(.32+Math.random()*.32)
@@ -173,8 +230,131 @@ bot.onclick=()=>{
  document.querySelectorAll('article').forEach((card,j)=>{
  card.hidden=!!i&&!['1','23','1','4','1','15','5'][j].includes(i)
  card.style.gridColumn= i!==0&&i!==1&&i!==5?'1/-1':j===0?'1/-1':''
- if(!paused&&!card.hidden)card.animate([{opacity:0,transform:'translateY(20px)'},{opacity:1,transform:'none'}],{duration:350})
+ if(!quiet()&&!card.hidden)card.animate([{opacity:0,transform:'translateY(20px)'},{opacity:1,transform:'none'}],{duration:350})
  })
  }
 })
+const cards=[...document.querySelectorAll('article')]
+const flows=[
+['Question','BGE-M3','SQL checks','Database','Evidence'],
+['M5 sales','3 test windows','7 models','Error + bias'],
+['Question','Retrieval','Local LLM','Human grading'],
+['Raw files','PySpark','Delta MERGE','SQL views','React'],
+['User task','Local model','MCP gate','Email tool'],
+['Source','n8n agents','Graph data','React Flow'],
+['Sign in','Personal tasks','Search','Priority view']]
+const notes=[
+'Retrieval maps a business phrase to relevant tables. The system checks SQL before execution and returns evidence with the computed answer. I worked on onboarding, questions and root cause analysis.',
+'Each model saw only the sales history available before the next 28 days. I compared weighted absolute error with signed bias to catch systematic under-ordering.',
+'I separated retrieval from answer quality. The small language model could have the right document in context and still produce an incorrect answer.',
+'I converted text fields to numbers and removed duplicates in Silver. A repeat load updates matching rows so the dashboard totals stay stable.',
+'I tested five layers of defense against the same 50 cases three times each and checked 90 normal tasks per layer. These results describe this experiment only.',
+'Three agents process source material in n8n. React Flow renders the result as connected ideas. Try a short paragraph in the live app to explore a topic of your own.',
+'Taskify keeps tasks in individual accounts. Categories separate contexts such as study and work, while priority gives each list a clear starting point.']
+function bar(label,num,max=100,text=num+'%'){
+ return '<div class="meter">'+label+' <strong>'+text+'</strong><i><u style="width:'+num/max*100+'%"></u></i></div>'
+}
+const datasets=[
+['Seasonal naïve',1.024,.876,1.363],['AutoETS',.863,.700,1.233],['Croston',.906,.731,1.307],['TSB',.892,.735,1.250],['LightGBM',.889,.696,1.327],['Chronos-Bolt',.776,.679,.995],['TimesFM',.762,.666,.979]]
+const demos=[
+['Ask about the shop · simulated data',['What sold most?','How much revenue?','What changed?'],i=>['<strong>Headphones led by 30 units.</strong>'+bar('Headphones',80,100,'80 units')+bar('Speakers',50,100,'50 units'),'<strong>₹180,000 this month</strong><br>80 headphones × ₹1,000 + 50 speakers × ₹2,000.','<strong>Revenue grew 20%.</strong><br>Headphone sales rose from 50 to 80 units. Speaker sales stayed flat. The extra 30 headphones account for the ₹30,000 gain.'][i]],
+['WMAPE · lower is better',['All products','Smooth','Intermittent'],i=>datasets.slice().sort((a,b)=>a[i+1]-b[i+1]).map(r=>bar(r[0],r[i+1],1.4,r[i+1].toFixed(3))).join('')],
+['Vector retrieval · 50 questions',['English','ગુજરાતી'],i=>bar('Hand-graded score',i?30:68)+bar('Automated judge',i?79:77)+bar('Document hit@5',100)+'<small>Retrieval measured on 40 answerable questions</small>'],
+['Follow one ticket sale · sample rows',['Bronze','Silver','Gold'],i=>'<div class="pipe"><i style="left:'+[0,45,90][i]+'%">🎟️</i></div>'+['Raw import · Two copies of ticket A17, each with a price stored as text “250”.','Clean records · One ticket A17. Price converted to the number 250.','Reporting · ₹250 revenue, one ticket sold. Replaying the same import adds ₹0.'][i]],
+['Layered defenses · select a level',['None','Prompt','Spotlight','Gate','Reader'],i=>bar('Attack success',[8,4.7,12,0,0][i])+bar('Normal task success',[60,63.3,66.7,64.4,63.3][i])+['No added protection.','Stronger instructions.','Mark untrusted text.','Require permission at the email tool.','Also isolate document reading in a second model.'][i]],
+['Explore a sample graph',['Data','Forecast','Decision'],i=>'<div class="nodes">'+[['History','Sales','Price'],['Sales','Demand','Season'],['Demand','Stock','Budget']][i].map(t=>'<span>'+t+'</span>').join('')+'</div>'+['Sales records connect past orders with their prices.','Sales and seasonality help estimate future demand.','Demand and budget inform the next stock order.'][i]],
+['Sort a sample task list',['All','High priority','Study'],i=>['Finish model report · Study · High','Review pull request · Work · High','Read ML notes · Study · Low'].filter(x=>!i||x.includes(i===1?'High':'Study')).join('<br>')]]
+cards.forEach((card,j)=>{
+ const [title,opts,render]=demos[j],box=document.createElement('div')
+ box.className='lab'
+ box.innerHTML='<b>'+title+'</b><div class="choices"></div><div class="result" aria-live="polite"></div>'
+ const detail=document.createElement('details')
+ detail.innerHTML='<summary>How it works</summary><div class="steps">'+flows[j].map(t=>'<span>'+t+'</span>').join('<i>→</i>')+'</div><p>'+notes[j]+'</p>'
+ const old=card.querySelector('details')
+ if(old){old.querySelector('summary').after(detail.querySelector('.steps'));old.append(detail.querySelector('p'))}
+ else card.insertBefore(detail,card.querySelector('a'))
+ card.querySelector('details').before(box)
+ opts.forEach((name,i)=>{
+ const btn=document.createElement('button')
+ btn.textContent=name
+ box.querySelector('.choices').append(btn)
+ btn.onclick=()=>{
+ box.querySelectorAll('button').forEach(k=>k.setAttribute('aria-pressed',btn===k))
+ box.querySelector('.result').innerHTML=render(i)
+ if(!quiet())box.querySelector('.result').animate([{opacity:.4,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:250})
+ }
+ if(i===0)btn.click()
+ })
+})
+
+const theme=$('#theme'),recruit=$('#recruit'),game=$('dialog')
+let night=false,formal=false
+function mode(){
+ body.classList.toggle('night',night&&!formal)
+ body.classList.toggle('recruit',formal)
+ theme.textContent=night?'☀':'☾'
+ theme.setAttribute('aria-label',night?'Switch to day':'Switch to night')
+ recruit.setAttribute('aria-pressed',formal)
+ recruit.textContent=formal?'Playful view':'Recruiter view'
+ document.getAnimations().forEach(a=>{if(quiet()&&!a.animationName)a.cancel()})
+}
+theme.onclick=()=>{night=!night;mode()}
+recruit.onclick=()=>{formal=!formal;mode();$('.filter button').click();document.querySelectorAll('article details').forEach(d=>d.open=formal)}
+mode()
+const dock=()=>bot.classList.toggle('dock',$('header').getBoundingClientRect().bottom<100)
+addEventListener('scroll',dock,{passive:true});dock()
+let last=0
+addEventListener('pointermove',e=>{
+ if(quiet()||e.pointerType!=='mouse'||e.timeStamp-last<95)return
+ last=e.timeStamp
+ let s=document.createElement('span')
+ s.className='star';s.textContent='✦';s.setAttribute('aria-hidden','true')
+ s.style.left=e.clientX+6+'px';s.style.top=e.clientY+6+'px'
+ body.append(s)
+ s.animate([{opacity:.8},{opacity:0,transform:'translateY(18px) scale(.1) rotate(80deg)'}],{duration:470}).finished.catch(()=>{}).finally(()=>s.remove())
+})
+document.querySelectorAll('.btn').forEach(b=>{
+ b.onpointermove=e=>{if(!quiet()&&e.pointerType==='mouse')b.style.translate=(e.offsetX-b.offsetWidth/2)*.12+'px '+(e.offsetY-b.offsetHeight/2)*.2+'px'}
+ b.onpointerleave=()=>b.style.translate=''
+})
+const observe=new IntersectionObserver(entries=>entries.forEach(({target:t,isIntersecting:seen})=>{
+ if(!seen)return
+ observe.unobserve(t)
+ if(quiet())return
+ if(t.matches('.stats strong')){
+ const total=Number(t.dataset.value),start=performance.now()
+ function tick(now){let f=quiet()?1:Math.min(1,(now-start)/950);t.textContent=Math.round(total*f).toLocaleString('en-US')+t.dataset.suffix;if(f<1)requestAnimationFrame(tick)}
+ requestAnimationFrame(tick)
+ }else if(t.matches('footer')){celebrate();$('#hint').textContent='Say hello!'}
+ else t.animate([{transform:'translateY(35px)',opacity:.1},{transform:'translateY(-6px)',opacity:1,offset:.8},{transform:'none'}],{duration:580})
+}),{threshold:.08})
+document.querySelectorAll('article,footer,.stats strong,#experience h2,#experience>h3').forEach(t=>observe.observe(t))
+cards.forEach((card,i)=>card.onpointerenter=()=>{if(!quiet()&&bot.classList.contains('dock')){$('#hint').textContent=['Ask me!','Compare!','નમસ્તે!','Tickets!','Gate on!','Connect!','Focus!'][i];bot.animate([{rotate:'0deg'},{rotate:'-12deg'},{rotate:'0deg'}],350)}})
+let score,round
+function puzzle(){
+ const board=$('#board')
+ board.replaceChildren()
+ if(round===5){$('#status').textContent='Complete! '+score+' / 5 clean batches. Try again?';$('#again').hidden=false;return}
+ $('#status').textContent='Batch '+(round+1)+' of 5 · Score '+score
+ const values=new Set()
+ while(values.size<8)values.add(10+Math.floor(Math.random()*90))
+ const list=[...values],dup=list[Math.floor(Math.random()*8)]
+ list.splice(Math.floor(Math.random()*9),0,dup)
+ list.forEach(v=>{
+ const b=document.createElement('button');b.textContent=v
+ b.onclick=()=>{
+ const ok=v===dup
+ if(ok)score++
+ $('#feedback').textContent=(ok?'Correct! ':'Missed it. ')+dup+' appeared twice.'
+ round++;puzzle()
+ }
+ board.append(b)
+ })
+ board.querySelector('button')?.focus()
+}
+function reset(){score=round=0;$('#again').hidden=true;$('#feedback').textContent='';puzzle()}
+$('#again').onclick=reset
+$('#launch').onclick=()=>{game.showModal();reset()}
+$('#close').onclick=()=>game.close()
 </script></html>
+
